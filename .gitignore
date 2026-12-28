@@ -1,0 +1,11 @@
+# Raw Wayback Machine mirror (~2.1 GB) — keep local only, deploy public_site/ instead
+websites/
+
+# Python cache
+__pycache__/
+*.pyc
+.venv/
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,28 @@
+services:
+  web:
+    image: python:3.12-slim
+    container_name: larutanatural-local
+    working_dir: /app
+    volumes:
+      - ./server.py:/app/server.py:ro
+      - ./websites/larutanatural.gob.ar:/site:ro
+    environment:
+      - SITE_ROOT=/site
+      - HOST=0.0.0.0
+      - PORT=8080
+    ports:
+      - "8080:8080"
+    command: ["python", "/app/server.py"]
+    restart: unless-stopped
+
+  # Optional: preview the built static site (public_site/) using a plain static server
+  # Run with: docker compose --profile pages up
+  static-preview:
+    profiles: ["pages"]
+    image: nginx:alpine
+    container_name: larutanatural-static-preview
+    volumes:
+      - ./public_site:/usr/share/nginx/html:ro
+    ports:
+      - "8081:80"
+    restart: unless-stopped

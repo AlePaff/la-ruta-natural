@@ -1,0 +1,78 @@
+.download-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 200000;
+    display: none;
+    opacity: 0;
+}
+
+.download-modal-wrapper {
+    max-width: 450px;
+    width: 60%;
+    margin: 5% auto 0;
+}
+
+.content-filter.descargas-detail.mapa .download-modal-wrapper {
+    max-width: 350px;
+    width: 60%;
+    margin: 5% auto 0;
+}
+
+.download-modal-wrapper img {
+    border-radius: 5px;
+}
+
+.download-modal-close {
+    float: right;
+    margin-bottom: 5px;    
+    cursor: pointer;
+    transition: all .2s ease-in-out;
+    transform-origin: center center;
+}
+
+.download-modal-close:hover {
+    transform: rotate(90deg);
+    transform-origin: center center;
+}
+
+
+.descargas-detail .card.card-filter {
+    cursor: pointer;
+    margin-bottom: 25px;
+}
+
+.descargas-detail .card.card-filter img {
+    display: block;
+}
+
+.descargas-detail .card.card-filter .image-wrapper::after {
+    background: none;
+    transition: all .2s ease-in-out;
+}
+
+.descargas-detail .card.card-filter:hover .image-wrapper::after{
+    content:"";
+    border-radius: 4px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgb(0,0,0);
+    background: -moz-linear-gradient(180deg, rgba(0,0,0,0) 72%, #201c14 120%);
+    background: -webkit-linear-gradient(180deg, rgba(0,0,0,0) 72%, #201c14 120%);
+    background: linear-gradient(180deg, rgba(0,0,0,0) 72%, #201c14 120%);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#201c14",endColorstr="#201c14",GradientType=1);
+    z-index: 1;
+}
+
+
+@media all and (max-width: 767px) {
+    .descargas-detail .sello-text {
+        margin-bottom: 20px;
+    }
+}
